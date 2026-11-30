@@ -1,0 +1,58 @@
+# Features
+
+## Taskbar pill
+
+A small flat capsule docked next to the notification area. It shows the next prayer, its time, the time left, and a thin progress line for the gap between the previous and the next prayer.
+
+- **Click** opens the flyout.
+- **Shift + drag** slides the pill along the taskbar. The position is saved.
+- **Right-click** opens a menu: Studio, desktop widget, lock position, quit.
+- It hides itself while a full-screen app is in front (game, video, presentation).
+- It needs a horizontal taskbar. With a vertical taskbar the pill stays hidden and the desktop widget is the alternative.
+
+## Flyout
+
+Opens above (or below) the pill. Shows city, weekday, Hijri date, the next prayer large, and all six times. The next prayer has the saffron marker. Passed prayers are dimmed. It closes when you click elsewhere or press Esc.
+
+## Desktop widget
+
+A pinnable card with the six times. Off by default.
+
+- Drag it anywhere. Lock the position in Settings or the right-click menu.
+- Double-click opens the Studio.
+- Opacity from 40 % to 100 %.
+- It sits behind normal windows and never takes focus.
+
+## Studio
+
+| Tab | What it does |
+|---|---|
+| **Today** | Next prayer, live countdown with seconds, progress to the next prayer, the full list |
+| **Month** | Whole month in a table, Friday in blue, today marked, scroll with the wheel, **Export CSV** |
+| **Qibla** | Compass with the bearing and the great-circle distance to the Kaaba |
+| **Place** | Search 190 Moroccan cities (Arabic, French or English spelling, accents ignored), worldwide presets, online search through Open-Meteo, calculation method, Asr school, minute adjustments |
+| **Settings** | Language, theme, 24-hour clock, taskbar, widget, sound, reminders, per-prayer alerts, autostart |
+
+## Lock screen card
+
+Windows has no widget API for the lock screen, so 3ibada draws a card onto your own lock-screen picture and gives it back to Windows. It is off by default (Settings → Lock screen).
+
+- The card sits **mid-screen at the right** (or left). That area is free on Windows 11: the clock and notifications are at the top and centre, the weather widget is bottom-left, the status icons are bottom-right.
+- It shows the city, Hijri date, the next prayer and all six times. It is redrawn only when the prayer changes, about six times a day, so it costs nothing in between.
+- Your original image is saved once in `%LOCALAPPDATA%ibadalockoriginal.*` (or taken from the first version backup). **Restore original** puts it back. The card is never saved as the "original".
+- The card has no live countdown, because the lock screen image is a still picture.
+
+## Alerts
+
+- At each enabled prayer time a banner appears at the top right and the adhan sound plays. Click the banner to dismiss it and stop the sound.
+- A **reminder** shows the banner a set number of minutes before the prayer, silently. Set it to 0 to turn it off.
+- Sound choices: a synthesised Hijaz-style melody, a short chime, your own file (WAV, MP3, M4A, WMA), or silent. The built-in sounds are generated in code, so the program carries no audio files.
+- After sleep or screen lock the app checks the last few minutes only, so you do not get a burst of old alerts.
+
+## Languages
+
+English, Français and العربية. Arabic switches names, dates and the Hijri month to Arabic and mirrors the small surfaces (pill, flyout, widget, banner). The Studio keeps its left-to-right layout and sets Arabic text right-to-left inside it. Digits stay Latin, as on Moroccan timetables.
+
+## Themes
+
+System, Light or Dark. System follows the Windows app mode and changes live.

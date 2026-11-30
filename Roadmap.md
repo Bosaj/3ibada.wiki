@@ -1,0 +1,37 @@
+# Roadmap
+
+Honest status of the Rust rewrite (version 2) compared with the first .NET version.
+
+## Done in version 2
+
+- Rust rewrite: one 0.6 MB exe, no runtime
+- Taskbar pill, flyout, desktop widget, adhan banner, tray icon
+- Studio: Today, Month (with CSV), Qibla, Place, Settings
+- Habous (190 cities), AlAdhan, offline engine, Hijri from moon-sighting
+- English, Français, العربية; light and dark; per-monitor DPI
+- Lock screen card (placed away from the Windows 11 widget and status icons, original image backed up and restorable)
+- Taskbar pill avoids the Windows 11 weather button and follows the taskbar light/dark theme
+- Idle CPU 0, idle memory about 14 MB
+- New "departures board" design
+
+## Not done yet
+
+| Item | Note |
+|---|---|
+| **Lock screen with Windows Spotlight** | The card needs a picture. If Spotlight is active, Windows hands back no usable image; choose a picture in Windows Settings first |
+| **Windows 10 test run** | Expected to work, not yet run |
+| **Windows 8.1 build** | Needs the nightly `win7` target; not built or tested |
+| **Full right-to-left Studio** | Pill, flyout, widget and banner are mirrored; the Studio keeps its left-to-right frame |
+| **Screen-reader support** | Custom-drawn windows need UI Automation providers |
+| **Multi-monitor pill** | Pill follows the primary taskbar only |
+| **Vertical taskbar** | Pill is hidden; widget is the alternative |
+| **Official Hijri holidays** | Eid and Ramadan markers in the Month view |
+| **Per-prayer sounds** | One adhan sound for all prayers today |
+| **Installer / winget** | Portable exe only |
+
+## Ideas
+
+- Tarawih and Ramadan imsak/iftar view
+- Jumuʿa reminder on Friday with a different lead time
+- Sunrise-based "forbidden times" markers
+- Signed release builds from CI
