@@ -39,7 +39,7 @@ Windows has no widget API for the lock screen, so 3ibada draws a card onto your 
 
 - The card sits **mid-screen at the right** (or left). That area is free on Windows 11: the clock and notifications are at the top and centre, the weather widget is bottom-left, the status icons are bottom-right.
 - It shows the city, Hijri date, the next prayer and all six times. It is redrawn only when the prayer changes, about six times a day, so it costs nothing in between.
-- Your original image is saved once in `%LOCALAPPDATA%ibadalockoriginal.*` (or taken from the first version backup). **Restore original** puts it back. The card is never saved as the "original".
+- Your original image is saved once in `%LOCALAPPDATA%\3ibada\lock\original.*` (or taken from the first version backup). **Restore original** puts it back. The card is never saved as the "original".
 - The card has no live countdown, because the lock screen image is a still picture.
 
 ## Alerts
