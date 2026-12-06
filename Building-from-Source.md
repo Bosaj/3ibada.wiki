@@ -4,7 +4,7 @@
 
 - Windows 10 or 11
 - Rust (stable) with the `x86_64-pc-windows-msvc` target
-- Visual Studio Build Tools with the "Desktop development with C++" workload (the linker and the resource compiler)
+- Visual Studio Build Tools with the "Desktop development with C++" workload (for `link.exe` and the Windows resource compiler)
 
 ## Build and test
 
@@ -14,39 +14,55 @@ cargo test
 cargo build --release
 ```
 
-The result is `native\target\release\3ibada.exe`, about 0.6 MB. It has no run-time dependencies.
+The output is `native\target\release\3ibada.exe`, about 0.6 MB (`644 KB`). It has no external runtime dependencies.
 
 ## Run
 
 ```powershell
 .\target\release\3ibada.exe                 # open the Studio
-.\target\release\3ibada.exe --background    # tray only
-.\target\release\3ibada.exe --tab=place     # open on a tab
+.\target\release\3ibada.exe --background    # tray and widgets only
+.\target\release\3ibada.exe --tab=place     # open directly on a tab
+.\target\release\3ibada.exe --flyout        # open the taskbar flyout on launch
 ```
 
-Stop a running copy before rebuilding, otherwise Windows refuses to replace the file:
+Stop any running instance before rebuilding so Windows can overwrite the executable:
 
 ```powershell
-Get-Process 3ibada | Stop-Process
+Get-Process 3ibada -ErrorAction SilentlyContinue | Stop-Process
 ```
 
 ## What the build does
 
-- `build.rs` compiles `res/app.rc`, which embeds the manifest (per-monitor DPI v2, supported-OS list) and the version block.
-- `.cargo/config.toml` links the C runtime statically.
-- The release profile uses size optimisation, LTO, one codegen unit, `panic = "abort"` and stripping.
+- `native/build.rs` compiles `native/res/app.rc`, embedding `native/res/app.manifest` (`PerMonitorV2` DPI awareness, `asInvoker` execution level, supported Windows versions) and `VERSIONINFO` (`2.0.0.0`).
+- `native/.cargo/config.toml` passes `-C target-feature=+crt-static` so no Visual C++ Redistributable is required on target machines.
+- `native/Cargo.toml` release profile enables `opt-level = "s"`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, and `strip = true`.
 
 ## Regenerating the city list
 
-`src/cities.rs` is generated from the original catalogue. The 190 entries are Habous codes with Arabic and Latin names, coordinates and region. To add a city, add a line to the `CITIES` table and keep the code unique; `catalog::tests::catalog_is_complete` checks the count and uniqueness.
+`native/src/cities.rs` holds the 190 official Habous cities (`CITIES`) and 20 world presets (`WORLD`). To add a Moroccan city, add an entry to `CITIES` with a unique Habous `code`; `catalog::tests::catalog_is_complete` asserts that all 190 codes are unique.
 
 ## Tests
 
-`cargo test` runs 20 unit tests: calendar maths, Hijri fallback, solar calculation (Makkah, Hanafi Asr, Ramadan rule), Qibla, countdown (rollover to the next day), the Habous parser, the AlAdhan parser, the city search, and the cache with a fake network.
+`cargo test` in `native/` runs 20 unit tests across 9 modules:
 
-## The legacy .NET project
+- `time.rs` (3 tests): proleptic Gregorian day round-trips, weekdays, `"HH:MM"` parsing/formatting
+- `hijri.rs` (1 test): Kuwaiti arithmetic Hijri fallback checks
+- `astro.rs` (3 tests): Casablanca sanity, Umm Al-Qura 90-min / Ramadan 120-min Isha rule, Hanafi vs Standard Asr
+- `qibla.rs` (1 test): Rabat bearing and distance to Kaaba
+- `countdown.rs` (4 tests): next-prayer selection, post-Isha rollover to tomorrow's Fajr, pre-Fajr progress window, formatting
+- `habous.rs` (3 tests): city row parsing, Hijri moon-sighting entry parsing, uncertain 30th day flag
+- `aladhan.rs` (1 test): AlAdhan JSON calendar parsing
+- `catalog.rs` (2 tests): 190-city uniqueness check, accent/Arabic trilingual search
+- `schedule.rs` (2 tests): leap-year month lengths, AlAdhan fallback and disk cache persistence
 
-The folders `src/` and `tests/` at the repository root hold the first version (.NET 10, WPF). It is kept for reference and for its Lock Screen feature. It is built with `dotnet build Ibada.slnx`.
+## Legacy .NET 10 solution
+
+The folders `src/` (`Ibada.Core`, `Ibada.App`) and `tests/` (`Ibada.Tests`) at the repository root hold the first `.NET 10` (`WPF`) version kept for reference:
+
+```powershell
+dotnet test tests/Ibada.Tests/Ibada.Tests.csproj
+dotnet build Ibada.slnx -c Release
+```
 
 ## Windows 8.1 build (experimental)
 
@@ -56,4 +72,4 @@ rustup component add rust-src --toolchain nightly
 cargo +nightly build --release -Zbuild-std --target x86_64-win7-windows-msvc
 ```
 
-This has not been run or tested. See [Windows compatibility](Windows-Compatibility).
+This has not been built or tested on real hardware. See [Windows compatibility](Windows-Compatibility).

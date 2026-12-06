@@ -1,46 +1,46 @@
 # Performance and battery
 
-Goal: a clock that costs nothing you can notice. This is how.
+Goal: a prayer-time utility that costs zero noticeable CPU, GPU, or battery while idle in the background.
 
-## Measured
+## Measured (Rust v2)
 
-Windows 11 build 26300, release build, Casablanca, Habous data cached.
+Windows 11 Home build 26300, release build (`native\target\release\3ibada.exe`), Casablanca, Habous data cached.
 
 | State | Working set | Private memory | CPU |
 |---|---|---|---|
 | Idle in the tray (pill only) | 13.9 MB | 5.5 MB | 0 ms in 30 s |
 | Studio open | about 34 MB | about 19 MB | one 1-second tick on the Today tab |
-| Binary | 0.6 MB | | |
+| Binary | 0.6 MB (`644 KB`) | — | — |
 
-The first version of 3ibada was a self-contained .NET 10 WPF app. The Rust version replaces the runtime and the WPF stack, which is where almost all of that cost was.
+The first version of 3ibada was a self-contained `.NET 10` WPF app (`~78 MB` binary). Rewriting in native Rust over raw Win32 + Direct2D + WinHTTP removes the `.NET` runtime and WPF layout stack.
 
-## What keeps it small
+## What keeps the binary small
 
 | Technique | Effect |
 |---|---|
-| Rust, static C runtime, `opt-level = "s"`, LTO, `panic = "abort"`, stripped | 0.6 MB exe, no VC++ redistributable, no .NET |
-| Raw Win32 windows and Direct2D / DirectWrite, no UI framework | no layout engine, no animation clock |
-| WinHTTP for network | uses the TLS stack already in Windows, no HTTP crate |
-| Calendar maths written by hand | no date-time crate |
+| Rust, static CRT (`+crt-static`), `opt-level = "s"`, LTO, `codegen-units = 1`, `panic = "abort"`, `strip = true` | ~0.6 MB single `.exe`, no VC++ redistributable, no `.NET` |
+| Raw Win32 windows + Direct2D / DirectWrite (immediate mode) | no XAML tree, no layout engine, no animation clock |
+| WinHTTP (`win.rs`) | uses Windows' built-in TLS stack, no bundled HTTP/TLS crates |
+| Hand-written calendar maths (`time.rs`, `hijri.rs`) | zero date-time crate overhead |
 
 ## What keeps the CPU at zero
 
-- **One timer.** It fires at the start of each wall-clock minute. Each tick recomputes the countdown, repaints the visible windows, and checks alerts.
-- **One-second tick only while it is needed:** the Studio is visible *and* on the Today tab. The pill and flyout show minutes, so they never need it.
-- **No polling for full-screen apps.** It listens for the Windows foreground-change event instead.
-- **Suspended when idle by the system:** the timer stops on screen lock and on sleep, and recomputes on unlock and resume.
-- **No animation.** Windows repaint only when their text changes.
+- **One aligned timer (`T_TICK`).** Sleeps until the start of the next wall-clock minute (`(60 - st % 60) * 1000 - ms + 40`). Each tick recomputes the countdown, trims memory if Studio is hidden, repaints visible windows, updates the lock screen if the active prayer changed, and checks alerts.
+- **1-second precision only when needed:** armed (`1000 - ms + 5`) only while `Studio` is both visible (`studio_visible`) **and** on the `Today` tab. The pill, flyout, and desktop widget show minutes, so they never wake every second.
+- **Event-driven full-screen detection:** uses `SetWinEventHook(EVENT_SYSTEM_FOREGROUND)` instead of polling `GetForegroundWindow`.
+- **Zero-activity suspend/lock:** handles `WM_POWERBROADCAST` (`PBT_APMSUSPEND` / resume) and `WM_WTSSESSION_CHANGE` (`WTSRegisterSessionNotification` lock/unlock) to stop the timer completely while locked or sleeping.
+- **No animations:** windows repaint only on timer ticks, user input, or shell events.
 
 ## What keeps the GPU asleep
 
-Drawing uses the Direct2D **software** rasteriser. A laptop with a discrete GPU never wakes it for a once-a-minute repaint.
+All Direct2D render targets (`gfx::Surface` and `lockscreen.rs` WIC target) explicitly request `D2D1_RENDER_TARGET_TYPE_SOFTWARE`, so a laptop with a discrete GPU never wakes it for a once-a-minute clock repaint.
 
 ## What keeps memory low
 
-- A window's render target is released when the window is hidden (Studio closed, flyout dismissed).
-- Working-set pages are handed back to Windows after start-up and when the Studio closes.
-- Timetables are cached on disk, so a month is parsed once and held as 31 small records.
+- `release_surface` drops the `ID2D1HwndRenderTarget` whenever a window (`Studio`, `Flyout`, hidden `Pill`/`Widget`/`Banner`) is hidden.
+- `win::trim_memory()` (`EmptyWorkingSet`) runs after startup, after `hide_studio()`, and on each idle minute tick when Studio is closed.
+- Monthly timetables are cached on disk (`%LOCALAPPDATA%\3ibada\cache`) and held as compact 31-day `[u16; 6]` records.
 
 ## Network
 
-About one request per month for the timetable, plus one for the Hijri announcements. No background polling.
+Usually 1–2 small requests per month for Habous (`horaires-YYYY-MM.js` + `hijri.js`, plus next-month pre-fetch within 7 days of month-end) or 1 request per month for AlAdhan. Zero background polling.
