@@ -1,5 +1,7 @@
 # 3ibada
 
+**Download page:** <https://bosaj.github.io/3ibada/> (direct download of the latest release, with install steps)
+
 **3ibada** (عبادة) puts the next prayer time on your Windows taskbar. It is one small native program written in Rust. There is no browser engine, no .NET runtime and no installer.
 
 | | |
