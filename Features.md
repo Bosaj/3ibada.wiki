@@ -79,7 +79,7 @@ Windows has no widget API for the lock screen, so 3ibada draws a card onto your 
 
 English, Français, العربية, Español, Deutsch, Nederlands, Türkçe and Bahasa Indonesia. Pick one in **Settings → Display → Language**.
 
-- **Arabic** is set in **Aldhabi**, the Maghribi-style script shipped with Windows, for the interface as well as the wordmark. The pill, flyout, widget and banner mirror right-to-left; the Studio keeps its frame with right-to-left text.
+- **Arabic** is set in **Bouazzi Maghribi**, a true Maghribi script (open source, embedded in the app; Aldhabi on Windows older than 10 version 1703), for the interface as well as the wordmark. The pill, flyout, widget and banner mirror right-to-left; the Studio keeps its frame with right-to-left text.
 - Turkish and Indonesian use their own prayer names (Sabah, Öğle, İkindi… / Subuh, Zuhur, Asar…).
 - Digits stay Latin, as on Moroccan timetables.
 

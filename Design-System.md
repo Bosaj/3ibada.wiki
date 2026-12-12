@@ -41,12 +41,12 @@ Text on the band is warm paper `#F6F1E7`. The single highlight is saffron `#F2B6
 
 | Use | Face | Why |
 |---|---|---|
-| All Arabic text, including the wordmark "عبادة" | **Aldhabi** | Maghribi-style calligraphy, the script of Moroccan manuscripts; drawn about 1.4× larger for body text |
+| All Arabic text, including the wordmark "عبادة" | **Bouazzi Maghribi** (Alef Type Foundry, SIL OFL 1.1), embedded in the exe | A true Maghribi script, the hand of Moroccan manuscripts; drawn about 1.4× larger for body text. Aldhabi is the fallback before Windows 10 1703 |
 | Latin wordmark and prayer names | **Sitka Banner**, bold | A warm serif; reads as a printed timetable, not a dashboard |
 | Times and countdowns | **Bahnschrift** | DIN-style tabular figures; digits never jitter |
 | Interface text | **Segoe UI** | System text |
 
-All five ship with Windows 8.1 and later. If one is missing, DirectWrite substitutes a system font.
+Bouazzi Maghribi is compiled into the exe and loaded as a private font collection; the others ship with Windows 8.1 and later. If one is missing, DirectWrite substitutes a system font.
 
 ## The mark
 
