@@ -9,9 +9,11 @@
 | Download size | about 0.6 MB, one `3ibada.exe` |
 | Memory, idle in the tray | about 14 MB working set, 5.5 MB private |
 | CPU, idle | 0 ms over 30 s (measured) |
-| Languages | English, Français, العربية |
+| Languages | English, Français, العربية, Español, Deutsch, Nederlands, Türkçe, Bahasa Indonesia |
 | Moroccan data | Official Ministry of Habous timetable, all 190 cities |
 | Worldwide data | AlAdhan API, with an offline astronomical engine as backup |
+
+![3ibada Studio, Today tab](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-en-dark.png)
 
 ## Where to start
 
@@ -26,6 +28,8 @@
 
 ## The idea in one picture
 
-The interface is a railway departures board, not a dashboard. Flat paper or ink background, hairline rules, tabular numerals, one saffron marker on the next prayer, and Majorelle blue for anything you can act on. Details are on the [Design system](Design-System) page.
+The sky of the day: the top band takes the colour of the current prayer period (night indigo, dawn plum, morning zellige green, noon Majorelle blue, afternoon ochre, sunset terracotta), with a zellige star pattern and the sun's path. Arabic is set in a Maghribi-style script. Details are on the [Design system](Design-System) page.
+
+![Today in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-light.png)
 
 Source code: <https://github.com/Bosaj/3ibada> · License: MIT

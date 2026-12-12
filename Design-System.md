@@ -10,6 +10,8 @@ Prayer is set by the sun, so 3ibada's identity follows it. Three elements carry 
 
 This follows what strong Moroccan identities do: a restrained, minimal layout with **one** geometric motif from zellige, bilingual lettering, and earthy colour.
 
+![The sky band at night, with the zellige field and the day arc](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-en-dark.png)
+
 ## The sky palette
 
 | Part of the day | From → to | Colour |
@@ -39,9 +41,8 @@ Text on the band is warm paper `#F6F1E7`. The single highlight is saffron `#F2B6
 
 | Use | Face | Why |
 |---|---|---|
-| Arabic wordmark "عبادة" | **Aldhabi** | Maghribi-flavoured calligraphy; used for the wordmark only |
+| All Arabic text, including the wordmark "عبادة" | **Aldhabi** | Maghribi-style calligraphy, the script of Moroccan manuscripts; drawn about 1.4× larger for body text |
 | Latin wordmark and prayer names | **Sitka Banner**, bold | A warm serif; reads as a printed timetable, not a dashboard |
-| Arabic prayer names | **Sakkal Majalla**, bold (drawn 1.3× larger) | Classic Naskh with real Arabic proportions |
 | Times and countdowns | **Bahnschrift** | DIN-style tabular figures; digits never jitter |
 | Interface text | **Segoe UI** | System text |
 

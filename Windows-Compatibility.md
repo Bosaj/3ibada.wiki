@@ -34,7 +34,7 @@ Nobody has produced or run an 8.1 build yet, so treat it as an open task, not a 
 | Taskbar position | Finds `Shell_TrayWnd` and the notification area, works at the top or bottom; re-docks when Explorer restarts (`TaskbarCreated`) |
 | Taskbar height and scale | The pill height follows the bar height and DPI |
 | Third-party taskbars | Uses the real window rectangles, so top-of-screen bars work (tested) |
-| Fonts | Segoe UI for text, Bahnschrift for numerals. If Bahnschrift is missing, DirectWrite substitutes |
+| Fonts | Segoe UI for text, Bahnschrift for numerals, Sitka for Latin prayer names, Aldhabi (Maghribi) for Arabic. All ship with Windows 8.1+; if one is missing, DirectWrite substitutes |
 
 ## Known limits
 

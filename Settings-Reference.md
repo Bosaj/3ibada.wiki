@@ -6,7 +6,7 @@ Settings are saved immediately on every change to `%LOCALAPPDATA%\3ibada\setting
 
 | Setting | JSON key | Values | Default |
 |---|---|---|---|
-| Language | `lang` | `En`, `Fr`, `Ar` | `En` |
+| Language | `lang` | `En`, `Fr`, `Ar`, `Es`, `De`, `Nl`, `Tr`, `Id` | `En` |
 | Theme | `theme` | `System`, `Light`, `Dark` | `System` |
 | 24-hour clock | `hour24` | `true`, `false` | `true` |
 

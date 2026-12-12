@@ -2,6 +2,8 @@
 
 ## Taskbar pill
 
+![Taskbar pill](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/pill.png)
+
 A small flat capsule docked next to the notification area. It shows the next prayer, its time, the time left, and a thin progress line for the gap between the previous and the next prayer.
 
 - **Click** opens the flyout.
@@ -12,9 +14,13 @@ A small flat capsule docked next to the notification area. It shows the next pra
 
 ## Flyout
 
+![Flyout](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/flyout.png)
+
 Opens above (or below) the pill. Shows city, weekday, Hijri date, the next prayer large, and all six times. The next prayer has the saffron marker. Passed prayers are dimmed. It closes when you click elsewhere or press Esc.
 
 ## Desktop widget
+
+![Desktop widget](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/widget.png)
 
 A pinnable card with the six times. Off by default.
 
@@ -25,6 +31,12 @@ A pinnable card with the six times. Off by default.
 
 ## Studio
 
+| Today | Month |
+|---|---|
+| ![Today](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-en-dark.png) | ![Month](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/month-en-light.png) |
+| **Qibla** | **Settings** |
+| ![Qibla](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/qibla-en-dark.png) | ![Settings](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/settings-en-dark.png) |
+
 | Tab | What it does |
 |---|---|
 | **Today** | Next prayer, live countdown with seconds, progress to the next prayer, the full list |
@@ -34,6 +46,8 @@ A pinnable card with the six times. Off by default.
 | **Settings** | Language, theme, 24-hour clock, taskbar, widget, sound, reminders, per-prayer alerts, autostart |
 
 ## Lock screen card
+
+![Lock screen card](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/lockscreen.png)
 
 Windows has no widget API for the lock screen, so 3ibada draws a card onto your own lock-screen picture and gives it back to Windows. It is off by default (Settings → Lock screen).
 
@@ -63,7 +77,15 @@ Windows has no widget API for the lock screen, so 3ibada draws a card onto your 
 
 ## Languages
 
-English, Français and العربية. Arabic switches names, dates and the Hijri month to Arabic and mirrors the small surfaces (pill, flyout, widget, banner). The Studio keeps its left-to-right layout and sets Arabic text right-to-left inside it. Digits stay Latin, as on Moroccan timetables.
+English, Français, العربية, Español, Deutsch, Nederlands, Türkçe and Bahasa Indonesia. Pick one in **Settings → Display → Language**.
+
+- **Arabic** is set in **Aldhabi**, the Maghribi-style script shipped with Windows, for the interface as well as the wordmark. The pill, flyout, widget and banner mirror right-to-left; the Studio keeps its frame with right-to-left text.
+- Turkish and Indonesian use their own prayer names (Sabah, Öğle, İkindi… / Subuh, Zuhur, Asar…).
+- Digits stay Latin, as on Moroccan timetables.
+
+| Arabic | Spanish |
+|---|---|
+| ![Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-light.png) | ![Spanish](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-es-light.png) |
 
 ## Themes
 
