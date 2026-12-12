@@ -1,64 +1,67 @@
 # Design system
 
-## Concept: the departures board
+## Identity: the sky of the day
 
-Prayer times are a timetable, so 3ibada looks like one. Think of a station departures board or a printed Habous sheet, not a glowing dashboard.
+Prayer is set by the sun, so 3ibada's identity follows it. Three elements carry the brand. Everything else stays quiet.
 
-What that rules out: gradients, glass and blur, drop shadows, pill-shaped everything, emoji icons, decorative illustrations, purple-to-blue accents. What it asks for: flat fills, hairline rules, aligned columns, big numerals, and one clear marker for what matters.
+1. **The sky band.** The top of the Studio, the flyout header, the desktop widget header, the adhan banner and the lock screen card take the colour of the current part of the day. The colour changes at each prayer.
+2. **The zellige field.** A star-and-cross pattern (eight-pointed khatam stars whose tips touch, leaving the cross between them) is drawn as fine lines on the band. It sits on one side only, so text always has calm space.
+3. **The day arc.** On the Today tab, the sun's path runs from sunrise to Maghrib, with a shallow dip for the night. Each prayer is a tick on the curve, and a saffron dot shows *now*.
 
-## Rules
+This follows what strong Moroccan identities do: a restrained, minimal layout with **one** geometric motif from zellige, bilingual lettering, and earthy colour.
 
-1. **Flat.** Solid fills only. Depth comes from one step of tone between page and panel and from 1 px rules.
-2. **One marker.** The next prayer gets a 3 px saffron bar. Nothing else uses saffron except the star and the "N" on the compass.
-3. **Blue means "you can act or it is live".** Active tab underline, selected controls, the next time, the progress bar.
-4. **Numerals are the hero.** Times are set in Bahnschrift, a DIN-style face with tabular figures, so columns line up and digits never jitter while a countdown runs.
-5. **Names are quiet.** Segoe UI for words and Arabic, because the display face has no Arabic glyphs.
-6. **Square.** Controls have square corners. Window corners are rounded only by Windows 11 itself.
-7. **No motion.** Nothing animates. This is a design choice and a battery choice.
+## The sky palette
 
-## Palette
+| Part of the day | From → to | Colour |
+|---|---|---|
+| Night | Isha → Fajr | Indigo `#1B2048` |
+| Dawn | Fajr → Chorouq | Plum `#4A3B6B` |
+| Morning | Chorouq → Dhuhr | Zellige green `#0E6655` |
+| Noon | Dhuhr → Asr | Majorelle blue `#2B35B0` |
+| Afternoon | Asr → Maghrib | Ochre `#9A5412` |
+| Sunset | Maghrib → Isha | Terracotta `#A63A26` |
+
+Text on the band is warm paper `#F6F1E7`. The single highlight is saffron `#F2B632`: the next prayer's time, the *now* dot, the active tab and the mark.
+
+## Page palette (below the band)
 
 | Role | Light (paper) | Dark (ink) |
 |---|---|---|
 | Page | `#F2EEE6` | `#0E0F12` |
-| Panel | `#FBF9F4` | `#16181C` |
+| Panel, tiles | `#FBF9F4` | `#16181C` |
 | Text | `#15130F` | `#EDE8DC` |
 | Muted text | `#6F695E` | `#8D8A80` |
 | Hairline rule | `#D6CFC0` | `#2A2D33` |
-| Accent, Majorelle blue | `#2B35B0` | `#8E9BFF` |
+| Action, Majorelle blue | `#2B35B0` | `#8E9BFF` |
 | Next marker, saffron | `#D99A00` | `#F2B632` |
-| Input field | `#FFFFFF` | `#1D2025` |
-
-Majorelle blue is the blue of the Marrakech garden walls. Saffron is the second Moroccan colour here. They are used sparingly, so they stay readable.
 
 ## Type
 
-| Use | Face | Size |
+| Use | Face | Why |
 |---|---|---|
-| Next prayer name, Studio | Bahnschrift bold | 64 px |
-| Time, Studio | Bahnschrift light | 44 px |
-| Countdown | Bahnschrift medium | 30 px |
-| Ledger rows | Bahnschrift / Segoe UI | 14 to 26 px |
-| Labels | Segoe UI bold, upper case | 11 px |
-| Body | Segoe UI | 13 to 14 px |
+| Arabic wordmark "عبادة" | **Aldhabi** | Maghribi-flavoured calligraphy; used for the wordmark only |
+| Latin wordmark and prayer names | **Sitka Banner**, bold | A warm serif; reads as a printed timetable, not a dashboard |
+| Arabic prayer names | **Sakkal Majalla**, bold (drawn 1.3× larger) | Classic Naskh with real Arabic proportions |
+| Times and countdowns | **Bahnschrift** | DIN-style tabular figures; digits never jitter |
+| Interface text | **Segoe UI** | System text |
+
+All five ship with Windows 8.1 and later. If one is missing, DirectWrite substitutes a system font.
 
 ## The mark
 
-An eight-pointed star (the Rub el Hizb shape), drawn as one 16-point polygon. It is the tray icon, the Studio logo and the pill glyph. The tray icon is rendered in code at start-up, so there is no icon file.
+A khatam (eight-pointed star of two squares) drawn as a saffron outline with a centre point, followed by the wordmark **3ibada** · **عبادة**. The tray icon and the app icons use a filled version of the star, which reads better at small sizes.
 
-## Layout language
+## Layout
 
-- **Ledger:** name on one side, time on the other, a hairline under every row. Used in the pill flyout, the widget and the Studio.
-- **Masthead:** logo, text tabs with a 3 px underline, city and Hijri date on the far side.
-- **Settings rows:** label left, one control right. Toggles are rectangular latches, not rounded switches.
+- **Today**: the sky band holds the hero (next prayer, time, countdown, progress) on one side and the day arc over the zellige field on the other. Below the band, six tiles show the times; the next one gets a saffron top bar. Under the tiles, two cards show the next Islamic event and either Ramadan (imsak and iftar) or the Qibla.
+- **Other tabs**: the band shrinks to the masthead; content sits on paper.
+- **Flyout and widget**: the band carries the city, Hijri date and next prayer; the ledger sits below on the panel.
+- **Banner**: the whole banner is sky, with a saffron edge.
 
-## Right-to-left
+## Rules
 
-Arabic mirrors the ledger, header, banner and flyout footer. Text is shaped and ordered by DirectWrite. The Studio keeps its left-to-right frame. A full mirror is on the [Roadmap](Roadmap).
-
-## Accessibility
-
-- Text and background pairs were chosen for strong contrast in both themes. A formal contrast audit has not been done.
-- Everything works with the mouse; the flyout closes with Esc.
-- Windows scale factors are respected on every monitor.
-- A screen-reader pass has not been done yet. The windows are custom drawn, so it needs explicit UI Automation work.
+1. Flat fills only: no gradients, no glass, no drop shadows.
+2. Saffron is used only for *next* and *now*.
+3. Motion only where it means something: nothing animates. The day arc moves with time.
+4. Square controls, 36 dip hit targets for steppers and buttons.
+5. Arabic mirrors the small surfaces; the Studio keeps its frame with right-to-left text.
