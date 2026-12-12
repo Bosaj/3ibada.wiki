@@ -87,6 +87,17 @@ English, Français, العربية, Español, Deutsch, Nederlands, Türkçe and 
 |---|---|
 | ![Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-light.png) | ![Spanish](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-es-light.png) |
 
+## Fonts and pictures
+
+**Settings → Fonts and pictures**:
+
+- **Arabic font** and **Latin font**: a list of your installed fonts (for Arabic, only fonts that have Arabic letters), each previewed in its own face. **Default** is Bouazzi Maghribi for Arabic and Sitka Banner for Latin names.
+- **Load a font file**: add any .ttf, .otf or .ttc. It is used from where it is; nothing is installed system-wide.
+- **Header picture**: none (zellige pattern), **picture of the day** (rotates daily) or one of 11 photos: the Kaaba, the Prophet's Mosque, the Dome of the Rock, Hassan II Mosque, Koutoubia, the Great Mosque of Kairouan, Sultan Ahmed Mosque, Sheikh Zayed Grand Mosque, Badshahi Mosque, the Alhambra and the Great Mosque of Córdoba. The photo sits under a veil of the sky colour, so text stays readable.
+- **Use the picture on the lock screen**: the card is drawn on the photo instead of your own picture. Your original is still backed up.
+
+Photos come from Wikimedia Commons under CC BY / CC BY-SA licences. They are downloaded on first use (about 0.3 to 1 MB each) into `%LOCALAPPDATA%\3ibada\pictures` and credited (author and licence) on screen.
+
 ## Themes
 
 System, Light or Dark. System follows the Windows app mode and changes live.
