@@ -11,6 +11,9 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 - English, Français, العربية; light and dark; per-monitor DPI
 - Lock screen card (placed away from the Windows 11 widget and status icons, original image backed up and restorable)
 - Taskbar pill avoids the Windows 11 weather button and follows the taskbar light/dark theme
+- Ramadan mode, Islamic events calendar, Friday and adhkar reminders, Win+Alt+P hotkey (v2.1)
+- MSIX package and Microsoft Store guide (v2.1)
+- iPhone app with Lock Screen widgets (written, not yet compiled)
 - Idle CPU 0, idle memory about 14 MB
 - New "departures board" design
 

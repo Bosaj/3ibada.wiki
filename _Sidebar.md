@@ -17,4 +17,6 @@
 **Build**
 - [Architecture](Architecture)
 - [Building from source](Building-from-Source)
+- [Microsoft Store](Microsoft-Store)
+- [iPhone app](iPhone-App)
 - [Roadmap](Roadmap)

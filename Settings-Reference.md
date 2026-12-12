@@ -35,6 +35,18 @@ Settings are saved immediately on every change to `%LOCALAPPDATA%\3ibada\setting
 | Reminder | `reminder_min` | Minutes before each prayer for a silent banner (`0..60`, UI step `5`; `0` disables; Chorouq excluded) | `15` |
 | Alert per prayer | `alerts` | 6-element boolean array `[Fajr, Chorouq, Dhuhr, Asr, Maghrib, Isha]` | `[true, false, true, true, true, true]` |
 
+## Reminders
+
+| Setting | Meaning | Default |
+|---|---|---|
+| Ramadan mode | Suhoor and imsak reminders, iftar alert, Ramadan strip | on |
+| Imsak before Fajr | Minutes, 0 to 30 | 10 |
+| Suhoor reminder before Fajr | Minutes, 0 to 120 (0 turns it off) | 45 |
+| Friday: al-Kahf and Jumu'a | 09:00 and 45 min before Dhuhr | on |
+| Morning and evening adhkar | 20 min after Fajr and after Asr | off |
+| Remind me on the eve of events | At Maghrib before each event | on |
+| Win+Alt+P | Global shortcut for the flyout | on |
+
 ## Lock screen
 
 | Setting | JSON key | Meaning | Default |

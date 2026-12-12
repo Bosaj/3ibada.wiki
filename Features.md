@@ -42,6 +42,18 @@ Windows has no widget API for the lock screen, so 3ibada draws a card onto your 
 - Your original image is saved once in `%LOCALAPPDATA%\3ibada\lock\original.*` (or taken from the first version backup). **Restore original** puts it back. The card is never saved as the "original".
 - The card has no live countdown, because the lock screen image is a still picture.
 
+## Ramadan, events and Friday
+
+- **Ramadan mode** (on by default, active only in Ramadan): suhoor reminder (45 min before Fajr), imsak (10 min before Fajr), the Maghrib alert becomes **Iftar**, and Today shows imsak and iftar times with the Ramadan day.
+- **Islamic calendar**: the Month tab has a Hijri column; New Year, Ashura, Mawlid, Isra and Mi'raj, mid-Sha'ban, first of Ramadan, Laylat al-Qadr, Eid al-Fitr, Arafah, Eid al-Adha and the white days are marked. Today shows the next event and how many days are left. A reminder appears at Maghrib on the eve, when the Islamic day begins.
+- **Friday**: Surat al-Kahf at 09:00 and a Jumu'a reminder 45 min before Dhuhr (it replaces the normal Dhuhr reminder that day).
+- **Adhkar** (off by default): morning adhkar 20 min after Fajr, evening adhkar 20 min after Asr.
+
+## Keyboard
+
+- **Win+Alt+P** opens or closes the flyout from anywhere (Ctrl+Alt+P if Win+Alt+P is taken).
+- In the Studio: **1 to 5** pick a tab, **Ctrl+Tab** / **Ctrl+Shift+Tab** cycle, **← →** change month, **↑ ↓ PgUp PgDn** scroll, **Esc** hides the window.
+
 ## Alerts
 
 - At each enabled prayer time a banner appears at the top right and the adhan sound plays. Click the banner to dismiss it and stop the sound.
