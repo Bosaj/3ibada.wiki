@@ -16,6 +16,11 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 - iPhone app with Lock Screen widgets (written, not yet compiled)
 - Idle CPU 0, idle memory about 14 MB
 - New "departures board" design
+- Fully right-to-left Studio in Arabic (v2.3)
+- Pill on a vertical (left or right) taskbar, stacked above the tray; auto-hide taskbars (v2.4, not yet tried on a real vertical taskbar)
+- Choose what the pill and desktop widget show, and the widget size (v2.4)
+- Fourteen adhan and Qur'an sounds, and a separate Fajr adhan with "as-salatu khayrun min an-nawm" (v2.4)
+- Release exe built on GitHub Actions and signed through SignPath once approved (v2.4)
 
 ## Not done yet
 
@@ -24,12 +29,10 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 | **Lock screen with Windows Spotlight** | The card needs a picture. If Spotlight is active, Windows hands back no usable image; choose a picture in Windows Settings first |
 | **Windows 10 test run** | Expected to work, not yet run |
 | **Windows 8.1 build** | Needs the nightly `win7` target; not built or tested |
-| **Full right-to-left Studio** | Pill, flyout, widget and banner are mirrored; the Studio keeps its left-to-right frame |
 | **Screen-reader support** | Custom-drawn windows need UI Automation providers |
 | **Multi-monitor pill** | Pill follows the primary taskbar only |
-| **Vertical taskbar** | Pill is hidden; widget is the alternative |
 | **Official Hijri holidays** | Eid and Ramadan markers in the Month view |
-| **Per-prayer sounds** | One adhan sound for all prayers today |
+| **Per-prayer sounds** | Fajr can have its own adhan; the other four share one sound |
 | **Installer / winget** | Portable exe only |
 
 ## Ideas
@@ -37,4 +40,3 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 - Tarawih and Ramadan imsak/iftar view
 - Jumuʿa reminder on Friday with a different lead time
 - Sunrise-based "forbidden times" markers
-- Signed release builds from CI

@@ -112,11 +112,12 @@ Frames are drawn at about 60 per second only while something is moving; then the
 | Adhan, Hassan II Mosque, Casablanca | Fraguando, CC BY-SA 4.0, Wikimedia Commons | 2.9 MB |
 | Adhan, Masjid al-Haram, Mecca | Seyfula Islam, CC BY 3.0, Wikimedia Commons (sound of a video, kept in sounds/) | 2.3 MB |
 | Adhan, Prophet's Mosque, Medina | ejaz215, CC BY 3.0, Freesound via Wikimedia Commons | 4.8 MB |
-| Adhan, Sabah Fakhri | Public domain, Wikimedia Commons | 2.5 MB |
+| Adhan, Sabah Fakhri | Public domain, Wikimedia Commons (made louder to match the others, kept in sounds/) | 1.9 MB |
 | Adhan, Shalkar, Kazakhstan | Esetok, CC BY-SA 4.0, Wikimedia Commons (sound of a video, kept in sounds/) | 1.7 MB |
 | Adhan, Hijaz, late 1800s, wax cylinder | Snouck Hurgronje collection, public domain, Wikimedia Commons | 1.3 MB |
 | Adhan, Aaqib Azeez | Atcovi, CC0, Wikimedia Commons | 1.4 MB |
 | Adhan, recorded by Andrewler | Andrewler, CC BY-SA 4.0, Wikimedia Commons | 2.1 MB |
+| Fajr adhan, Malmö Mosque, Sweden (Fajr only: it says "as-salatu khayrun min an-nawm") | Islamic Center Malmö, CC BY 3.0, Wikimedia Commons (sound of a video, kept in sounds/) | 2.9 MB |
 | Adhan, calm voice | Adam-synagda, CC0, Wikimedia Commons | 1.8 MB |
 | Qur'an, Al-Fatiha, Mishary Alafasy | mp3quran.net | 0.8 MB |
 | Hijaz melody, chime | Generated in code | built in |

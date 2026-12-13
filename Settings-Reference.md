@@ -35,6 +35,7 @@ Settings are saved immediately on every change to `%LOCALAPPDATA%\3ibada\setting
 | Setting | JSON key | Meaning | Default |
 |---|---|---|---|
 | Adhan sound | `sound` | `Melodic` (Hijaz), `Chime`, `Custom`, `Silent` | `Melodic` |
+| Fajr adhan | `fajr_sound` | A sound for the Fajr adhan only, for example `AdhanFajrMalmo`; `null` plays the same sound as the other prayers | `null` |
 | Custom file | `custom_sound` | Path to WAV, MP3, M4A, WMA, or OGG file | `null` |
 | Reminder | `reminder_min` | Minutes before each prayer for a silent banner (`0..60`, UI step `5`; `0` disables; Chorouq excluded) | `15` |
 | Alert per prayer | `alerts` | 6-element boolean array `[Fajr, Chorouq, Dhuhr, Asr, Maghrib, Isha]` | `[true, false, true, true, true, true]` |
