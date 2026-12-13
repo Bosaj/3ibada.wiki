@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Download size | about 0.6 MB, one `3ibada.exe` |
+| Download size | about 0.9 MB, one `3ibada.exe` |
 | Memory, idle in the tray | about 14 MB working set, 5.5 MB private |
 | CPU, idle | 0 ms over 30 s (measured) |
 | Languages | English, Français, العربية, Español, Deutsch, Nederlands, Türkçe, Bahasa Indonesia |
@@ -30,6 +30,6 @@
 
 The sky of the day: the top band takes the colour of the current prayer period (night indigo, dawn plum, morning zellige green, noon Majorelle blue, afternoon ochre, sunset terracotta), with a zellige star pattern and the sun's path. Arabic is set in a Maghribi-style script. Details are on the [Design system](Design-System) page.
 
-![Today in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-light.png)
+![Today in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-dark.png)
 
 Source code: <https://github.com/Bosaj/3ibada> · License: MIT

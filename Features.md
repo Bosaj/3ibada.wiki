@@ -36,11 +36,14 @@ A pinnable card with the six times. Off by default.
 | ![Today](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-en-dark.png) | ![Month](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/month-en-light.png) |
 | **Qibla** | **Settings** |
 | ![Qibla](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/qibla-en-dark.png) | ![Settings](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/settings-en-dark.png) |
+| **Practice** | **Practice, Arabic** |
+| ![Practice](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/practice-en-dark.png) | ![Practice in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/practice-ar-light.png) |
 
 | Tab | What it does |
 |---|---|
-| **Today** | Next prayer, live countdown with seconds, progress to the next prayer, the full list |
-| **Month** | Whole month in a table, Friday in blue, today marked, scroll with the wheel, **Export CSV** |
+| **Today** | Next prayer, live countdown with seconds, progress to the next prayer, the full list. Click a prayer whose time has come to mark it prayed |
+| **Practice** | Tasbih counter and prayer log (see below) |
+| **Month** | Whole month in a table, Friday in blue, today marked, five prayer-log dots per day, scroll with the wheel, **Export CSV** |
 | **Qibla** | Compass with the bearing and the great-circle distance to the Kaaba |
 | **Place** | Search 190 Moroccan cities (Arabic, French or English spelling, accents ignored), worldwide presets, online search through Open-Meteo, calculation method, Asr school, minute adjustments |
 | **Settings** | Language, theme, 24-hour clock, taskbar, widget, sound, reminders, per-prayer alerts, autostart |
@@ -63,10 +66,31 @@ Windows has no widget API for the lock screen, so 3ibada draws a card onto your 
 - **Friday**: Surat al-Kahf at 09:00 and a Jumu'a reminder 45 min before Dhuhr (it replaces the normal Dhuhr reminder that day).
 - **Adhkar** (off by default): morning adhkar 20 min after Fajr, evening adhkar 20 min after Asr.
 
+## Prayer log
+
+Click a prayer tile on **Today** once its time has come, or a dot on **Practice**, to mark it prayed; click again to unmark. Practice shows the last seven days, how many of today's five are marked, and your streak: the number of days in a row with all five marked (an unfinished today does not break it). Month shows five small dots per day once you start using the log.
+
+The log is a small file, `%LOCALAPPDATA%\3ibada\log.json`, kept apart from settings. It never leaves your PC.
+
+## Tasbih
+
+Two modes on **Practice**:
+
+- **33 · 33 · 34**: the after-prayer tasbih. SubhanAllah 33 times, Alhamdulillah 33 times, Allahu Akbar 34 times, 100 in all. The ring fills for each phrase; three dots show which phrase you are on.
+- **Free count**: counts without limit, in rounds of 33.
+
+Click the ring or press **Space** (or **Enter**). **Reset** starts again. The count is kept while the app runs.
+
+## Motion
+
+The Studio moves only when something changes: a new tab fades in and settles, the saffron underline glides to the new tab, switches slide, hover colours ease in and out, a prayer you mark pops, and the light rises in the logo when the window opens. Durations are 140 to 300 ms with a strong ease-out, and every animation can be interrupted midway.
+
+Frames are drawn at about 60 per second only while something is moving; then the frame timer stops, so idle CPU stays at 0. If **Animation effects** is off in Windows Settings > Accessibility > Visual effects, everything changes instantly.
+
 ## Keyboard
 
 - **Win+Alt+P** opens or closes the flyout from anywhere (Ctrl+Alt+P if Win+Alt+P is taken).
-- In the Studio: **1 to 5** pick a tab, **Ctrl+Tab** / **Ctrl+Shift+Tab** cycle, **← →** change month, **↑ ↓ PgUp PgDn** scroll, **Esc** hides the window.
+- In the Studio: **1 to 6** pick a tab, **Ctrl+Tab** / **Ctrl+Shift+Tab** cycle, **← →** change month, **↑ ↓ PgUp PgDn** scroll, **Space** counts on Practice, **Esc** hides the window.
 
 ## Alerts
 
@@ -85,7 +109,7 @@ English, Français, العربية, Español, Deutsch, Nederlands, Türkçe and 
 
 | Arabic | Spanish |
 |---|---|
-| ![Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-light.png) | ![Spanish](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-es-light.png) |
+| ![Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-ar-dark.png) | ![Spanish](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/today-es-light.png) |
 
 ## Fonts and pictures
 

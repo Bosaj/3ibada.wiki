@@ -14,7 +14,7 @@ cargo test
 cargo build --release
 ```
 
-The output is `native\target\release\3ibada.exe`, about 0.6 MB (`644 KB`). It has no external runtime dependencies.
+The output is `native\target\release\3ibada.exe`, about 0.9 MB (`887 KB`). It has no external runtime dependencies.
 
 ## Run
 

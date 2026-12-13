@@ -50,7 +50,28 @@ Bouazzi Maghribi is compiled into the exe and loaded as a private font collectio
 
 ## The mark
 
-A khatam (eight-pointed star of two squares) drawn as a saffron outline with a centre point, followed by the wordmark **3ibada** · **عبادة**. The tray icon and the app icons use a filled version of the star, which reads better at small sizes.
+<img src="https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/logo-plate.svg" width="128" alt="The 3ibada mark">
+
+A *mishkat*: the niche for a lamp in the Verse of Light (24:35). A Moroccan pointed horseshoe arch stands inside its alfiz, the rectangular frame that Moroccan gates and mihrabs put around their arches, and the light hangs in the head of the arch, where a mihrab lamp hangs. The arch stands for prayer and its direction, the light for the hour of the sun that sets each prayer time. It avoids the crescent, dome and minaret that most prayer apps use.
+
+Construction, on a 100-unit square:
+
+| Part | Geometry |
+|---|---|
+| Alfiz | rectangle from (14, 6) to (86, 94), stroke 4.5 |
+| Arch | two circles of radius 24, centres 4 units either side of the axis at y = 40; each arc runs from 25° below its horizontal diameter (the horseshoe return) up to the axis, which gives the slight Almohad point; stroke 7 |
+| Jambs | straight down from the springing points to the bottom of the frame |
+| Light | disc of radius 9 at (50, 47) |
+
+At 24 px and below the frame is left out and the arch gets heavier, so the icon stays a clear doorway. On icons the mark is saffron (#F2B632) on a night-blue plate (#1B2048).
+
+The geometry lives once in `native/src/logo.rs` and feeds the masthead (Direct2D), the tray and window icons, `res/app.ico`, `docs/logo.svg` and the Store tiles (`packaging/msix/make-assets.ps1` uses the same numbers). To regenerate the files: `3ibada.exe --write-brand <folder>`.
+
+In the masthead the mark is followed by the wordmark **3ibada** · **عبادة**.
+
+## Motion
+
+One small engine (`native/src/anim.rs`): every animated value is a track that retargets from where it is, so nothing jumps when you change your mind midway. Hover 140 ms, toggles and segments 180 to 200 ms, tab entrance and underline 260 to 300 ms, all with a strong ease-out; marks use a small overshoot. Frames run only while a track is moving, and Windows' animation setting turns motion off.
 
 ## Layout
 
