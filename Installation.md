@@ -10,6 +10,38 @@
 4. Open the **Place** tab and choose your city. All 190 Moroccan cities use the official Ministry of Habous timetable.
 5. Optional: turn on **Settings → Startup → Start with Windows**.
 
+## "Windows protected your PC" and other warnings
+
+When you run `3ibada.exe` from the internet, Windows may show a blue **Windows protected your PC** box (Microsoft Defender SmartScreen), or the browser may say the file "isn't commonly downloaded". This is not a virus alert. It means:
+
+- the file is **not signed** with a code-signing certificate, and
+- not many people have downloaded this exact file yet, so SmartScreen has no reputation for it.
+
+Every new release is a new file, so the warning comes back after each update until the file is signed.
+
+### Get past it safely
+
+1. Download only from the [download page](https://bosaj.github.io/3ibada/) or the GitHub **Releases** page.
+2. Optional: compare the file's fingerprint with the one in the release notes:
+   ```powershell
+   Get-FileHash .\3ibada.exe -Algorithm SHA256
+   ```
+3. In the blue box click **More info**, then **Run anyway**. In Edge, open the downloads list, then **⋯ → Keep → Show more → Keep anyway**.
+4. Or: right-click the file → **Properties** → tick **Unblock** → **OK**. Windows then stops asking for this file.
+
+### The MSIX package
+
+The `.msix` on the Releases page is signed with a **test** certificate. Windows refuses it until you trust `3ibada-test.cer`, which needs an administrator PowerShell (see [Microsoft Store](Microsoft-Store), step 5). That is fine for testing but too much for most people; use the `.exe` instead.
+
+### How the warning goes away for good
+
+| Option | Cost | Result | Status for 3ibada |
+|---|---|---|---|
+| **Microsoft Store** | Free for individual developers since September 2025 | The Store signs the package. People install from the Store with one click and get updates automatically. No warning at all | Recommended. Everything is ready in `packaging/msix`; the owner needs a Partner Center account. See [Microsoft Store](Microsoft-Store) |
+| **SignPath Foundation** | Free for open-source projects | A real certificate (publisher shown as "SignPath Foundation"). SmartScreen still needs some downloads to build reputation, but the "unknown publisher" warning goes | Needs an OSI open-source licence in the repository and a fully automated build on GitHub Actions |
+| **Azure Artifact Signing** (Trusted Signing) | About US$10 a month | Microsoft-issued certificate with fast reputation | Individual developers must live in the United States or Canada, so not available from Morocco today |
+| **Bought certificate** (OV/EV) | US$200 to 500 a year | Signed file. Since 2024 even EV certificates no longer skip SmartScreen at once; reputation still builds with downloads | Not planned |
+
 ## Uninstall
 
 1. Right-click the tray icon (or taskbar pill) and choose **Quit**.

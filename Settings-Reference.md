@@ -15,13 +15,17 @@ Settings are saved immediately on every change to `%LOCALAPPDATA%\3ibada\setting
 | Setting | JSON key | Meaning | Default |
 |---|---|---|---|
 | Taskbar | `pill_enabled` | Show the taskbar pill | `true` |
-| Offset from the tray | `pill_offset` | Gap in DIPs between the pill and the notification area / Widgets button (`0..800`, UI step `8`). `Shift + drag` on the pill adjusts this directly | `8` |
+| Position | `pill_place` | `Auto` finds free room on the bar nearest the clock and shortens the pill when the bar is crowded; `Clock` keeps it next to the clock; `Start` puts it at the Start end, after the last app button | `Auto` |
+| Shows | `pill_show` | Bit flags: logo `1`, prayer name `2`, time `4`, countdown `8`, Hijri date `16`, progress line `32` | `47` (all but Hijri) |
+| Offset from the tray | `pill_offset` | Extra gap in DIPs from the place chosen above (`0..2000`, UI step `8`). `Shift + drag` on the pill switches to `Clock` and sets this directly | `8` |
 
 ## Desktop widget
 
 | Setting | JSON key | Meaning | Default |
 |---|---|---|---|
 | Desktop widget | `widget_enabled` | Show the desktop card | `false` |
+| Shows | `widget_show` | Bit flags: place and date `1`, Hijri date `2`, next prayer in large type `4`, list of times `8`, sunrise row `16`, countdown footer `32`. The card grows and shrinks to fit | `59` (all but next prayer) |
+| Size | `widget_size` | `Small` (85 %), `Medium`, `Large` (125 %) | `Medium` |
 | Lock position | `widget_locked` | Disable dragging via `HTCAPTION` | `false` |
 | Position | `widget_x`, `widget_y` | Saved screen coordinates (`null` = top-right of work area) | `null` |
 | Opacity | `widget_opacity` | `40` to `100` % (UI step `5`) | `96` |

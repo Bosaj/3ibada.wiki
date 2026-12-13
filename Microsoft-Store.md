@@ -16,7 +16,7 @@
 ## Step 1. Create the developer account
 
 1. Go to <https://partner.microsoft.com/dashboard> and choose **Apps and games**.
-2. Register as an **individual** (your name) or a **company** (needs business verification). Check the registration page for the current fee; it can change.
+2. Register as an **individual** (your name) or a **company** (needs business verification). Since September 2025 registration is free for individual developers; check the page for the company fee.
 3. Finish identity verification. It can take a few days.
 
 ## Step 2. Reserve the name

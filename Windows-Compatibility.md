@@ -38,8 +38,16 @@ Nobody has produced or run an 8.1 build yet, so treat it as an open task, not a 
 
 ## Known limits
 
-- The Windows 11 **weather / Widgets button** sits left of the tray. The pill finds it through UI Automation (`WidgetsButton`) and docks to its left edge, so the two never overlap. The position is re-checked every 20 seconds because the button changes width with the temperature text. Tested on a top-of-screen taskbar.
-- A **vertical taskbar** hides the pill. Use the desktop widget.
+- **Every taskbar layout.** The pill reads the taskbar through UI Automation: the Start button, search, app buttons and the weather / Widgets button. It then picks free room for itself (**Settings → Taskbar → Position**):
+  - *Auto* (default): the free span nearest the clock. With icons on the left or in the centre, with the weather button on either end, it never covers a button. When apps fill the bar, the pill drops the prayer name, then keeps only the time.
+  - *By the clock*: fixed next to the clock, as in earlier versions.
+  - *By Start*: the far end of the bar. With centred icons this is the empty left side; with left-aligned icons, just after the last app.
+- The button positions are read again a moment after an app opens or closes (foreground change), and every 20 seconds otherwise.
+- **Small taskbar buttons** (32 px bar): the pill uses smaller type and tighter spacing.
+- **Right-to-left Windows** (Arabic or Hebrew display language) puts the clock on the left. The pill sees this and mirrors its placement.
+- **Auto-hide taskbar**: the pill hides when the bar slides away and comes back with it (checked every 0.3 s, only while auto-hide is on).
+- **Vertical taskbar** (Windows 10, or tools such as ExplorerPatcher): a tall, stacked pill sits above the clock.
+- Tested here: Windows 11, top taskbar, left-aligned icons, weather next to the tray. Centred icons, small buttons, auto-hide, vertical and right-to-left bars are covered by unit tests of the placement code (`native/src/place.rs`) but not yet checked on real machines; reports welcome.
 - Windows 11 does not officially allow third-party items on the taskbar; the pill is a small always-on-top window placed next to the tray, not an integrated element. Shell updates could change the notification-area geometry.
 - Multiple monitors: the pill follows the primary taskbar only.
 - The lock screen card is drawn into your own lock-screen image; see [Features](Features#lock-screen-card).
