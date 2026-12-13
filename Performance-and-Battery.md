@@ -10,7 +10,7 @@ Windows 11 Home build 26300, release build (`native\target\release\3ibada.exe`),
 |---|---|---|---|
 | Idle in the tray (pill only) | 13.9 MB | 5.5 MB | 0 ms in 30 s |
 | Studio open | about 34 MB | about 19 MB | one 1-second tick on the Today tab |
-| Binary | 0.9 MB (`887 KB`) | — | — |
+| Binary | 1 MB (`1,026 KB`) | — | — |
 
 The first version of 3ibada was a self-contained `.NET 10` WPF app (`~78 MB` binary). Rewriting in native Rust over raw Win32 + Direct2D + WinHTTP removes the `.NET` runtime and WPF layout stack.
 
@@ -18,7 +18,7 @@ The first version of 3ibada was a self-contained `.NET 10` WPF app (`~78 MB` bin
 
 | Technique | Effect |
 |---|---|
-| Rust, static CRT (`+crt-static`), `opt-level = "s"`, LTO, `codegen-units = 1`, `panic = "abort"`, `strip = true` | ~0.9 MB single `.exe`, no VC++ redistributable, no `.NET` |
+| Rust, static CRT (`+crt-static`), `opt-level = "s"`, LTO, `codegen-units = 1`, `panic = "abort"`, `strip = true` | ~1 MB single `.exe`, no VC++ redistributable, no `.NET` |
 | Raw Win32 windows + Direct2D / DirectWrite (immediate mode) | no XAML tree, no layout engine, no animation clock |
 | WinHTTP (`win.rs`) | uses Windows' built-in TLS stack, no bundled HTTP/TLS crates |
 | Hand-written calendar maths (`time.rs`, `hijri.rs`) | zero date-time crate overhead |

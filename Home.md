@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Download size | about 0.9 MB, one `3ibada.exe` |
+| Download size | about 1 MB, one `3ibada.exe` |
 | Memory, idle in the tray | about 14 MB working set, 5.5 MB private |
 | CPU, idle | 0 ms over 30 s (measured) |
 | Languages | English, Français, العربية, Español, Deutsch, Nederlands, Türkçe, Bahasa Indonesia |

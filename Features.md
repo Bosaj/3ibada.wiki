@@ -4,12 +4,12 @@
 
 ![Taskbar pill](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/pill.png)
 
-A small flat capsule docked next to the notification area. It shows the next prayer, its time, the time left, and a thin progress line for the gap between the previous and the next prayer.
+A see-through strip docked next to the notification area: the taskbar shows behind it, like a native taskbar item, and it lights up when the pointer is over it. It shows the next prayer, its time, the time left, and a thin progress line for the gap between the previous and the next prayer.
 
 - **Click** opens the flyout.
 - **Shift + drag** slides the pill along the taskbar. The position is saved.
 - **Right-click** opens a menu: Studio, desktop widget, lock position, quit.
-- It hides itself while a full-screen app is in front (game, video, presentation).
+- It hides itself while a full-screen app is in front (game, video, presentation) on the taskbar's monitor. Clicking the desktop, Start, search, Task View or Alt+Tab does not hide it, and it goes back above the taskbar after you click the taskbar.
 - It needs a horizontal taskbar. With a vertical taskbar the pill stays hidden and the desktop widget is the alternative.
 
 ## Flyout
@@ -38,11 +38,14 @@ A pinnable card with the six times. Off by default.
 | ![Qibla](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/qibla-en-dark.png) | ![Settings](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/settings-en-dark.png) |
 | **Practice** | **Practice, Arabic** |
 | ![Practice](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/practice-en-dark.png) | ![Practice in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/practice-ar-light.png) |
+| **Hadith** | **Hadith, Arabic** |
+| ![Hadith](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/hadith-en-dark.png) | ![Hadith in Arabic](https://raw.githubusercontent.com/Bosaj/3ibada/main/docs/screenshots/hadith-ar-light.png) |
 
 | Tab | What it does |
 |---|---|
 | **Today** | Next prayer, live countdown with seconds, progress to the next prayer, the full list. Click a prayer whose time has come to mark it prayed |
 | **Practice** | Tasbih counter and prayer log (see below) |
+| **Hadith** | Hadith of the day from the Forty Hadith of an-Nawawi (see below) |
 | **Month** | Whole month in a table, Friday in blue, today marked, five prayer-log dots per day, scroll with the wheel, **Export CSV** |
 | **Qibla** | Compass with the bearing and the great-circle distance to the Kaaba |
 | **Place** | Search 190 Moroccan cities (Arabic, French or English spelling, accents ignored), worldwide presets, online search through Open-Meteo, calculation method, Asr school, minute adjustments |
@@ -81,6 +84,12 @@ Two modes on **Practice**:
 
 Click the ring or press **Space** (or **Enter**). **Reset** starts again. The count is kept while the app runs.
 
+## Hadith
+
+The **Hadith** tab shows the Forty Hadith of an-Nawawi (42 hadith), one a day in order. The Arabic text stands on the right and a translation on the left: French in French, Turkish in Turkish, English in English, and English (labelled as such) in Spanish, German, Dutch and Indonesian, which have no translation in the collection. The Arabic interface shows the Arabic text alone.
+
+**‹ ›** or the arrow keys step through the collection; **Today** goes back to the hadith of the day. The text is built into the exe (about 95 KB) and works offline. Source: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api), released into the public domain.
+
 ## Motion
 
 The Studio moves only when something changes: a new tab fades in and settles, the saffron underline glides to the new tab, switches slide, hover colours ease in and out, a prayer you mark pops, and the light rises in the logo when the window opens. Durations are 140 to 300 ms with a strong ease-out, and every animation can be interrupted midway.
@@ -90,13 +99,25 @@ Frames are drawn at about 60 per second only while something is moving; then the
 ## Keyboard
 
 - **Win+Alt+P** opens or closes the flyout from anywhere (Ctrl+Alt+P if Win+Alt+P is taken).
-- In the Studio: **1 to 6** pick a tab, **Ctrl+Tab** / **Ctrl+Shift+Tab** cycle, **← →** change month, **↑ ↓ PgUp PgDn** scroll, **Space** counts on Practice, **Esc** hides the window.
+- In the Studio: **1 to 7** pick a tab, **Ctrl+Tab** / **Ctrl+Shift+Tab** cycle, **← →** change month or hadith, **↑ ↓ PgUp PgDn** scroll, **Space** counts on Practice, **Esc** hides the window.
 
 ## Alerts
 
-- At each enabled prayer time a banner appears at the top right and the adhan sound plays. Click the banner to dismiss it and stop the sound.
+- At each enabled prayer time a banner appears at the top right and the adhan sound plays. The **×** closes it, the **speaker** button mutes the sound and keeps the banner, and a click anywhere else dismisses it and stops the sound. While an adhan is still playing the banner stays, so the mute button is always there.
 - A **reminder** shows the banner a set number of minutes before the prayer, silently. Set it to 0 to turn it off.
-- Sound choices: a synthesised Hijaz-style melody, a short chime, your own file (WAV, MP3, M4A, WMA), or silent. The built-in sounds are generated in code, so the program carries no audio files.
+- Sound choices (Settings > Notifications > Adhan sound opens a list with a **Test** button):
+
+| Sound | Source | Size |
+|---|---|---|
+| Adhan, Hassan II Mosque, Casablanca | Fraguando, CC BY-SA 4.0, Wikimedia Commons | 2.9 MB |
+| Adhan, Sabah Fakhri | Public domain, Wikimedia Commons | 2.5 MB |
+| Adhan, calm voice | Adam-synagda, CC0, Wikimedia Commons | 1.8 MB |
+| Qur'an, Al-Fatiha, Mishary Alafasy | mp3quran.net | 0.8 MB |
+| Hijaz melody, chime | Generated in code | built in |
+| Your own file | WAV, MP3, M4A, WMA | — |
+| Silent | | — |
+
+  Recordings are downloaded once, when you choose them, into `%LOCALAPPDATA%\3ibada\sounds`, and then play offline. Until the download finishes (or with no internet) the Hijaz melody plays instead.
 - After sleep or screen lock the app checks the last few minutes only, so you do not get a burst of old alerts.
 
 ## Languages
