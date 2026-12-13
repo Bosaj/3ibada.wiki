@@ -38,7 +38,7 @@ The `.msix` on the Releases page is signed with a **test** certificate. Windows 
 | Option | Cost | Result | Status for 3ibada |
 |---|---|---|---|
 | **Microsoft Store** | Free for individual developers since September 2025 | The Store signs the package. People install from the Store with one click and get updates automatically. No warning at all | Recommended. Everything is ready in `packaging/msix`; the owner needs a Partner Center account. See [Microsoft Store](Microsoft-Store) |
-| **SignPath Foundation** | Free for open-source projects | A real certificate (publisher shown as "SignPath Foundation"). SmartScreen still needs some downloads to build reputation, but the "unknown publisher" warning goes | Needs an OSI open-source licence in the repository and a fully automated build on GitHub Actions |
+| **SignPath Foundation** | Free for open-source projects | A real certificate (publisher shown as "SignPath Foundation"). SmartScreen still needs some downloads to build reputation, but the "unknown publisher" warning goes | In progress. The repository is now MIT-licensed and the release exe is built and signed by GitHub Actions (`.github/workflows/build.yml`); the SignPath Foundation application is the remaining step. See `CODE_SIGNING.md` |
 | **Azure Artifact Signing** (Trusted Signing) | About US$10 a month | Microsoft-issued certificate with fast reputation | Individual developers must live in the United States or Canada, so not available from Morocco today |
 | **Bought certificate** (OV/EV) | US$200 to 500 a year | Signed file. Since 2024 even EV certificates no longer skip SmartScreen at once; reputation still builds with downloads | Not planned |
 
