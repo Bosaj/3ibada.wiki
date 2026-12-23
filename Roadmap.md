@@ -20,6 +20,8 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 - Pill on a vertical (left or right) taskbar, stacked above the tray; auto-hide taskbars (v2.4, not yet tried on a real vertical taskbar)
 - Choose what the pill and desktop widget show, and the widget size (v2.4)
 - Fourteen adhan and Qur'an sounds, and a separate Fajr adhan with "as-salatu khayrun min an-nawm" (v2.4)
+- Official Habous times again after the ministry's site began to refuse the app, and Hijri dates that follow each new announcement (v2.4)
+- The four schools for Asr, in every city (v2.4)
 - Release exe built on GitHub Actions and signed through SignPath once approved (v2.4)
 
 ## Not done yet
