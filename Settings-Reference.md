@@ -65,6 +65,9 @@ Settings are saved immediately on every change to `%LOCALAPPDATA%\3ibada\setting
 | Setting | JSON key | Meaning | Default |
 |---|---|---|---|
 | Start with Windows | `autostart` | Adds or deletes `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\3ibada` (`"<exe>" --background`) | `false` |
+| Start menu shortcut | — | Creates or deletes `%APPDATA%\Microsoft\Windows\Start Menu\Programs\3ibada.lnk`. The switch shows whether the file exists. Portable exe only | off |
+| Desktop shortcut | — | Creates or deletes `3ibada.lnk` on the desktop. Portable exe only | off |
+| Shortcut offer answered | `shortcut_offer_done` | The one-time **Add / Not now** bar on Today was answered | `false` |
 
 ## Place (`location` object)
 

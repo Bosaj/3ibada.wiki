@@ -35,7 +35,7 @@ Honest status of the Rust rewrite (version 2) compared with the first .NET versi
 | **Multi-monitor pill** | Pill follows the primary taskbar only |
 | **Official Hijri holidays** | Eid and Ramadan markers in the Month view |
 | **Per-prayer sounds** | Fajr can have its own adhan; the other four share one sound |
-| **Installer / winget** | Portable exe only |
+| **Installer / winget** | Portable exe only; it offers to add its own Start menu and desktop shortcuts (v2.4) |
 
 ## Ideas
 

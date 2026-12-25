@@ -1,14 +1,17 @@
 # Installation
 
-3ibada is a single portable native executable (`3ibada.exe`). Nothing is written to the Windows registry unless you enable **Start with Windows**.
+3ibada is a single portable native executable (`3ibada.exe`) with no installer. Nothing is written to the Windows registry unless you enable **Start with Windows**, and no shortcut is made unless you ask for one.
 
 ## Install
 
 1. Build `native\target\release\3ibada.exe` ([Building from source](Building-from-Source)) or download the release executable.
-2. Place `3ibada.exe` in any folder (for example `C:\Tools\3ibada\3ibada.exe`).
+2. Place `3ibada.exe` in a folder you will keep (for example `Documents` or `C:\Tools\3ibada\`), not in `Downloads`.
 3. Run it. On first launch (`settings.json` absent), the Studio opens automatically and the eight-pointed star icon appears in the system tray.
-4. Open the **Place** tab and choose your city. All 190 Moroccan cities use the official Ministry of Habous timetable.
-5. Optional: turn on **Settings → Startup → Start with Windows**.
+4. On the **Today** page, a bar asks **Add 3ibada to the Start menu and desktop?** Click **Add** to create both shortcuts, or **Not now**. It is asked once; the same choices are in **Settings → Startup → Start menu shortcut / Desktop shortcut**.
+5. Open the **Place** tab and choose your city and your school for Asr. All 190 Moroccan cities use the official Ministry of Habous timetable.
+6. Optional: turn on **Settings → Startup → Start with Windows**.
+
+If you move `3ibada.exe` later, run it once from its new folder: it points its shortcuts and its **Start with Windows** entry at the new place when the old file is gone.
 
 ## "Windows protected your PC" and other warnings
 
@@ -47,7 +50,8 @@ The `.msix` on the Releases page is signed with a **test** certificate. Windows 
 1. Right-click the tray icon (or taskbar pill) and choose **Quit**.
 2. If you enabled **Start with Windows**, turn it off first in Settings so the `3ibada` entry under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` is deleted.
 3. If you enabled the Lock Screen card, click **Settings → Lock screen → Restore original** first to restore your original wallpaper.
-4. Delete `3ibada.exe` and remove `%LOCALAPPDATA%\3ibada`.
+4. Turn off **Start menu shortcut** and **Desktop shortcut** in Settings, or delete `3ibada.lnk` from the desktop and from `%APPDATA%\Microsoft\Windows\Start Menu\Programs`.
+5. Delete `3ibada.exe` and remove `%LOCALAPPDATA%\3ibada`.
 
 ## Command-line flags
 
